@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+	<div class="pop">
+		<h3>Sila Masukkan Password</h3>
+	</div>
+	<div class="container">
+		<div class="content">
+			<h1>Fun Fassword</h1>
+			<div class="input_group">
+				<div class="input">
+					<textarea  id="textarea"></textarea>
+					<br>
+					<button onclick="semak()" class="">Save!</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		let pop = document.querySelector('.pop');
+		let text = document.querySelector('.pop h3');
+
+	function spek(text){
+		const speech = new SpeechSynthesisUtterance(text);
+		speech.lang = "ms-UK"; // bahasa Melayu
+		  speech.rate = 1;       // normal speed
+		speech.pitch = 2;      // normal tone
+		window.speechSynthesis.speak(speech);
+
+	}
+
+	let a = false
+	let cap 
+		function semak(){
+			pop.classList.add("red")
+			pop.classList.remove("hijau")
+					let value = document.getElementById('textarea').value;
+					value = value.trim()
+					// console.log(value);
+					
+					if(value.length < 8){
+						text.textContent = "Password must be more than 8 characters"
+						spek("Password must be more than 8 characters")
+						pop.classList.add("red")
+						console.log("less");
+						return
+					}
+
+					if(!/[A-Z]/g.test(value)){
+						text.textContent = "Password must contain uppercase letters."
+						spek("Password must contain uppercase letters.")
+						pop.classList.add("red")
+						console.log("besar");
+						return
+					}
+
+					if(!/[a-z]/g.test(value)){
+						text.textContent = "Password must contain lowercase letters."
+						spek("Password must contain lowercase letters.")
+						pop.classList.add("red")
+						console.log("kecil");
+						return
+					}
+
+					if(!/\d/g.test(value)){
+						text.textContent = "Password must contain number"
+						spek("Password must contain number")
+						pop.classList.add("red")
+						console.log("numbor");
+						return
+					}
+
+					if(!/[!@#$%^&*()_+{}|:"<>?"]/g.test(value)){
+						text.textContent = "Password must have special characters"
+						spek("assword must have special characters")
+						pop.classList.add("red")
+						console.log("sp");
+						return
+					}
+
+					if(!/utem/i.test(value)){
+						text.textContent = "Password must contain a utem word"
+						spek("Password must contain a utem word")
+						pop.classList.add("red")
+						console.log("sp");
+						return
+					}
+					
+					if(!/cemerlang/i.test(value)){
+						text.textContent = "Password must contain a cemerlang word"
+						spek("Password must contain a cemerlang word")
+						pop.classList.add("red")
+						console.log("sp");
+						return
+					}
+
+					if(!/malaysia/i.test(value)){
+						text.textContent = "Password must contain a malaysia word"
+						spek("Password must contain a malaysia word")
+						pop.classList.add("red")
+						console.log("sp");
+						return
+					}
+
+					if(!/boleh/i.test(value)){
+						text.textContent = "Password must contain a boleh word"
+						spek("Password must contain a boleh word")
+						pop.classList.add("red")
+						console.log("sp");
+						return
+					}
+
+					if((value.match(/\d/g).length < 2)){
+						pop.classList.add("red")
+						text.textContent = "Password must have more than two numbers"
+						spek("Password must have more than two numbers")
+						console.log("sp");
+						return
+					}
+					
+					if(!a){
+						pop.classList.add("red")
+						text.textContent = "Password has been used"
+						spek("Password has been used")
+						console.log("sp");
+						a = true
+						console.log(a);
+						cap = value
+						return
+					}
+
+					if(cap == value){
+						pop.classList.add("red")
+						text.textContent = "Password has been used"
+						spek("Password has been used")
+						console.log("sp");
+						a = true
+						console.log(a);
+						return
+					}
+						pop.classList.remove("red")
+						pop.classList.add("hijau")
+						text.textContent = "Password accepted"
+						spek("Password accepted")
+						setTimeout(()=>{
+							alert('Tahniah🤣🤣');
+						},2000)
+
+
+		}
+		
+	</script>
+
+</body>
+</html>
